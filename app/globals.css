@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ===== Custom Theme for Tailwind v4 ===== */
+@theme {
+  /* Colors */
+  --color-walnut: #5A3825;
+  --color-wood: #7A5230;
+  --color-cream: #F8F4EE;
+  --color-gold: #D4AF37;
+  --color-forest: #355E3B;
+  --color-logo-red: #E8352E;
+  --color-dark: #2D2A26;
+  --color-glass: rgba(255, 255, 255, 0.18);
+  --color-glass-border: rgba(255, 255, 255, 0.25);
+
+  /* Font Families */
+  --font-heading: var(--font-playfair-display), "Georgia", serif;
+  --font-body: var(--font-manrope), "Segoe UI", sans-serif;
+  --font-button: var(--font-poppins), "Segoe UI", sans-serif;
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-glow: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ===== Keyframes ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #F8F4EE;
+  color: #2D2A26;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: rgba(212, 175, 55, 0.25);
+  color: #2D2A26;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F4EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5A3825;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7A5230;
+}
+
+/* ===== Date Input Fix for Dark Backgrounds ===== */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* ===== Focus Styles ===== */
+*:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
